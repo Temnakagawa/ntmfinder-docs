@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — NTMfinder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Support</h1>
+  <p class="lead">NTMfinder for iOS</p>
+  <p class="date">Last updated: 16 December 2026</p>
+</header>
+
+<main>
+
+<div class="box warn">
+  <p><strong>Research use only.</strong> NTMfinder is not a medical device. It has not
+  been reviewed, cleared or approved by any regulatory authority, and it must not be
+  used to diagnose disease, to rule out disease, or to guide treatment decisions. Any
+  result must be confirmed by validated laboratory methods before it is used for any
+  clinical purpose.</p>
+</div>
+
+<h2>What NTMfinder does</h2>
+
+<p>NTMfinder identifies non-tuberculous mycobacteria (NTM) from sequencing reads. It
+maps the reads to a panel of marker loci, counts allele-specific positions, and reports
+a species call. For four species complexes it then runs a second stage and reports a
+subspecies call.</p>
+
+<p>Everything runs on the device. No network connection is used at any point, and no
+sequence data or result leaves the device.</p>
+
+<h2>Getting started</h2>
+
+<h3>1. Try it without your own data</h3>
+
+<p>On the first screen, tap <strong>Use example data</strong>. The app ships with a
+subset of the public SRA run <code>SRR21939504</code>
+(<em>Mycobacteroides abscessus</em> subsp. <em>abscessus</em>, paired-end Illumina,
+about 15&times; genome coverage). The expected result is:</p>
+
+<div class="box">
+<p><code>Mycobacteroides abscessus subsp. abscessus</code> — confidence <strong>HIGH</strong></p>
+</div>
+
+<h3>2. Use your own files</h3>
+
+<ol>
+  <li>Put your FASTQ files on the device: AirDrop them, save them from another app, or
+      copy them into <em>On My iPhone &rsaquo; NTMfinder</em> in the Files app.</li>
+  <li>In NTMfinder, tap <strong>Choose FASTQ files</strong> and select them.</li>
+  <li>For paired-end data, select both the R1 and the R2 file. The app pairs them by
+      name and shows them as one sample.</li>
+  <li>Check the read type shown next to each sample — <em>short reads</em> or
+      <em>long reads</em> — and tap it to change it if the app guessed wrong. The read
+      type changes the result, so it is worth a glance.</li>
+  <li>Tap <strong>Analyse</strong>.</li>
+</ol>
+
+<h3>Accepted files</h3>
+
+<ul>
+  <li>FASTQ, optionally gzip-compressed (<code>.fastq</code>, <code>.fq</code>,
+      <code>.fastq.gz</code>, <code>.fq.gz</code>)</li>
+  <li>Illumina paired-end or single-end reads, and Oxford Nanopore reads</li>
+</ul>
+
+<h2>Reading the result</h2>
+
+<p>The main screen shows the identification and a confidence level. Tap
+<strong>Details</strong> for the per-sample report and the elapsed time. The numeric
+fields behind the call &mdash; the score, the margin and the tier &mdash; are not shown
+on screen; use <strong>Save CSV</strong>, which exports every numeric field.</p>
+
+<h3>Confidence</h3>
+
+<ul>
+  <li><strong>HIGH</strong> — enough reads landed on the panel, the winning call is well
+      separated from the next one, and the sample does not look mixed.</li>
+  <li><strong>NEEDS REVIEW</strong> — one of those conditions is not met. The reason is
+      shown with the result. Treat the call as provisional.</li>
+</ul>
+
+<h3>Common messages</h3>
+
+<ul>
+  <li><strong>AMBIGUOUS — insufficient reads.</strong> Too few reads mapped to the panel
+      to decide. More coverage is needed. As a rough guide, the bundled example reaches
+      a confident call at about 15&times; genome coverage.</li>
+  <li><strong>No call.</strong> The reads did not match any species in the panel well
+      enough. The organism may be outside the 230 species covered, or the file may not
+      contain mycobacterial reads.</li>
+  <li><strong>Unvalidated module.</strong> The <em>M. tuberculosis</em> subspecies module
+      has not been validated. Its subspecies call is reported with this warning.</li>
+</ul>
+
+<h2>Limitations</h2>
+
+<ul>
+  <li>The species panel covers 230 species. Anything outside it cannot be identified.</li>
+  <li>Eleven species pairs that the main panel cannot separate are resolved by
+      additional dedicated panels. Pairs outside that set may still be confused.</li>
+  <li>Subspecies calls are available for four complexes only:
+      <em>Mycobacteroides abscessus</em>, <em>Mycobacterium avium</em>,
+      <em>Mycobacterium intracellulare</em> and <em>Mycobacterium tuberculosis</em>.</li>
+  <li>Mixed samples are flagged but not deconvoluted.</li>
+  <li>Results depend on coverage. Low-coverage samples return
+      <em>NEEDS REVIEW</em> or no call rather than a guess.</li>
+</ul>
+
+<h2>Requirements</h2>
+
+<ul>
+  <li>iOS 16.0 or later</li>
+  <li>iPhone or iPad</li>
+  <li>No network connection required</li>
+</ul>
+
+<h2>Contact</h2>
+
+<p>Questions, bug reports and feedback: <a href="mailto:tnakagawa@ngs.gen-info.osaka-u.ac.jp">tnakagawa@ngs.gen-info.osaka-u.ac.jp</a></p>
+
+<p>When reporting a problem, the build stamp shown at the bottom of the app's first
+screen (for example <code>v1.0.0 &middot; build 202612151340</code>) tells us exactly
+which version you are using.</p>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="privacy.html">Privacy policy</a>
+</nav>
+
+</main>
+
+<footer>
+  NTMfinder — research and education use only.
+</footer>
+</body>
+</html>

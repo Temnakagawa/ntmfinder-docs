@@ -1,0 +1,29 @@
+/* 外部リソースを一切読まない。審査で「何も通信しない」と言っている以上、
+   公開ページ側もフォント CDN や解析タグを置かない。 */
+:root { --ink:#1b2230; --muted:#5b6678; --faint:#8a94a6; --rule:#dfe4ec; --bg:#f4f6fb; --accent:#3a4f8f; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 0 20px 72px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", sans-serif;
+  line-height: 1.75; color: var(--ink); background: var(--bg);
+}
+main { max-width: 720px; margin: 0 auto; }
+header { max-width: 720px; margin: 0 auto; padding: 40px 0 8px; }
+h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 18px; border-top: 1px solid var(--rule); }
+h3 { font-size: 16px; margin: 22px 0 6px; }
+p, li { font-size: 16px; }
+ul { padding-left: 22px; }
+a { color: var(--accent); }
+.lead { color: var(--muted); font-size: 16px; margin: 0 0 6px; }
+.date { color: var(--faint); font-size: 14px; }
+.box {
+  background: #fff; border: 1px solid var(--rule); border-radius: 12px;
+  padding: 18px 20px; margin: 20px 0;
+}
+.warn { background: #fdf6ea; border-color: #e6c07a; }
+.warn strong { color: #8a5a10; }
+nav { margin: 26px 0 0; }
+nav a { display: inline-block; margin-right: 18px; }
+footer { max-width: 720px; margin: 48px auto 0; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--faint); font-size: 14px; }
+code { background: #eef1f7; padding: 1px 5px; border-radius: 4px; font-size: 14px; }

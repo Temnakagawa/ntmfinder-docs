@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTMfinder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>NTMfinder</h1>
+  <p class="lead">On-device identification of non-tuberculous mycobacteria from sequencing reads.</p>
+</header>
+
+<main>
+
+<div class="box warn">
+  <p><strong>Research use only.</strong> NTMfinder is not a medical device. It has not
+  been reviewed, cleared or approved by any regulatory authority, and it must not be
+  used to diagnose disease, to rule out disease, or to guide treatment decisions.</p>
+</div>
+
+<p>NTMfinder maps sequencing reads to a panel of marker loci, counts allele-specific
+positions, and reports a species call — then, for four species complexes, a subspecies
+call. Everything runs on the device: the app makes no network connections, and no
+sequence data or result ever leaves the device.</p>
+
+<h2>What is covered</h2>
+
+<ul>
+  <li>230 species in the species panel, 20 marker loci</li>
+  <li>11 additional panels for species pairs the main panel cannot separate</li>
+  <li>4 subspecies modules: <em>Mycobacteroides abscessus</em>,
+      <em>Mycobacterium avium</em>, <em>Mycobacterium intracellulare</em>,
+      <em>Mycobacterium tuberculosis</em></li>
+  <li>Illumina short reads and Oxford Nanopore long reads</li>
+</ul>
+
+<h2>Pages</h2>
+
+<nav>
+  <a href="support.html">Support and user guide</a>
+  <a href="privacy.html">Privacy policy</a>
+</nav>
+
+<h2>Open source</h2>
+
+<p>NTMfinder is released under the MIT License.
+It statically links <a href="https://github.com/lh3/minimap2">minimap2</a> v2.31
+(MIT License) for read mapping.</p>
+
+<h2>Contact</h2>
+
+<p><a href="mailto:tnakagawa@ngs.gen-info.osaka-u.ac.jp">tnakagawa@ngs.gen-info.osaka-u.ac.jp</a></p>
+
+</main>
+
+<footer>
+  Research Institute for Microbial Diseases, Osaka University —
+  research and education use only.
+</footer>
+</body>
+</html>
